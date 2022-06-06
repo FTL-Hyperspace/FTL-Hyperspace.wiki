@@ -83,3 +83,47 @@ From the terminal run:
 ```sh
 /Applications/Steam.app/Contents/MacOS/steam_osx -console
 ```
+
+# ZHL Files
+We define the hooks for our code in various ZHL files,
+A more detailed explanation of ZHL's capabilities are explained in `Global.zhl` but this will be a short example in order to facilitate finding your first signature in Ghidra.
+
+### File structure
+A ZHL file is laid out as a series of byte code signatures & a function name to tie them to, repeated one after another.
+We organize the ZHL files by approximate class names in FTL but there is no requirement to do so, in fact they are loaded as one big blob of all the files connected in the end. (Originally the load order was random but it has been tweaked to always load in sorted order by filename)
+
+### Example definition
+A simple of 3 hooks of the `AchievementTracker` class definition looks like so:
+```c++
+"4157be????????41564989fe4155415455534881ece8020100":
+cleanup __amd64 void AchievementTracker::LoadAchievementDescriptions(AchievementTracker *this);
+"4157b90200000041564989d631d241554989fd":
+cleanup __amd64 std::vector<CAchievement*> AchievementTracker::GetShipAchievements(AchievementTracker *this, const std::string& ship);
+".41574863c64189f7":
+cleanup __amd64 void AchievementTracker::CheckShipAchievements(AchievementTracker *this, int shipId, bool hidePopups);
+```
+There are differences in the function name line between Windows/Linux32/Linux64/Mac but these are due to more advanced settings not touched on here that inform ZHL how this function needs to be called & returned.
+
+### Signatures
+For now we'll only touch on the signature lines:
+```
+"4157be????????41564989fe4155415455534881ece8020100":
+```
+Every 2 characters in this line is a byte, it can be thought of like so:
+```
+41 57 be ?? ?? ?? ?? 41 56 49 89 fe 41 55 41 54 55 53 48 81 ec e8 02 01 00
+```
+The `??` mean "any value" as question marks are a wildcard. Typically you'll see single byte `??` or 4-byte `????????` sections of them.
+We must enter a wildcard anytime there is a value (such as a memory address) that changes between binaries.
+For example, even though Steam 1.6.9 and GoG 1.6.9 are the exact same version, because they are separate binaries that were separate compiles all memory addresses in them are different, so a function might be at a different address between them.
+
+The sample above is from Linux 1.6.12/1.6.13 AMD64 versions.
+We'll get to more information about how this ties to a signature in a different section and how to get to this exact function in Ghidra later, but here's a screenshot of the starting bytes of this function:
+
+![image](https://user-images.githubusercontent.com/1423894/172208475-2351a68b-c71d-4661-94b3-31948bea80e9.png)
+
+We can see:
+- `41 57` is `PUSH R15`
+- `be ?? ?? ?? ??` matches this `MOV ESI` with some weird blue address, this is actually a global variable it's pulling from, in 1.6.13.amd64 (the steam version of the Linux binary) this global variable is at address `0x0076b9c3` in the binary (the number is backwards in the actual bytes because the x86_64 CPU architecture is "little endian" style). On the GoG version of the game this is at a slightly different address, so we must wildcard it as it's not valid to include in our match or we wouldn't successfully match both versions of the game.
+- The rest of the bytes match the rest of the start of the function, *more info will be given later on as to exactly why we chose to go this far with the signature, but basically this far ensured a unique match*
+
