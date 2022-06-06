@@ -127,3 +127,81 @@ We can see:
 - `be ?? ?? ?? ??` matches this `MOV ESI` with some weird blue address, this is actually a global variable it's pulling from, in 1.6.13.amd64 (the steam version of the Linux binary) this global variable is at address `0x0076b9c3` in the binary (the number is backwards in the actual bytes because the x86_64 CPU architecture is "little endian" style). On the GoG version of the game this is at a slightly different address, so we must wildcard it as it's not valid to include in our match or we wouldn't successfully match both versions of the game.
 - The rest of the bytes match the rest of the start of the function, *more info will be given later on as to exactly why we chose to go this far with the signature, but basically this far ensured a unique match*
 
+# Looking at functions in Ghidra
+
+After performing the analysis in Ghidra you'll be left at a window similar to this:
+
+![image](https://user-images.githubusercontent.com/1423894/172209994-afd79571-1595-4e27-a065-001e0673f981.png)
+
+### Finding functions/methods
+
+If it's successfully analyzed & done you'll see a `Classes` section on the left in the Symbol Tree where you can expand to find the original classes & function names
+
+![image](https://user-images.githubusercontent.com/1423894/172210133-94a3fea1-1b27-42ba-889e-2536fabf6e2b.png)
+
+**Note**: If you are analyzing a binary like Steam's 1.6.14 that *does not* have debugging symbols you will not get any of this benefit of finding functions by their original name and instead will only have the clobbered compiled names, so matching them to our existing signatures will be much more difficult.
+
+If we expand `AchievementTracker` and go down to `LoadAchievementDescriptions` and click on it, the listing window will jump directly to that function's assembly code in the file:
+
+![image](https://user-images.githubusercontent.com/1423894/172210566-878259d9-eae4-430d-b92d-fad84390cd51.png)
+
+### Finding instruction signatures
+
+1. We select a section of code starting from the start of the function until a few lines further, the exact length we need to select will vary for each function (and some functions a unique match is not possible and there are additional tricks we can use to still match them uniquely)
+
+![image](https://user-images.githubusercontent.com/1423894/172211117-95716d7c-00bb-4762-bea1-d9e6f50e1f8f.png)
+
+2. After selecting the code we go to `Search` -> `For Instruction Patterns` in Ghidra's menu
+
+![image](https://user-images.githubusercontent.com/1423894/172211209-f010a634-d9c5-4e3e-b286-2028155c2788.png)
+
+3. From here we need to wildcard out memory addresses in this example (From FTL Linux 1.6.12's x86 binary) this is the code that was blue in Ghidra and represented the global variable for `s_data/achievements.xml`, it's visible here that there's a 4-byte (32-bit) memory address in use that is `0x083d89b3`, we can simply click on it in the instruction pattern search in order to have it ignored as a wildcard in the search. *You can also use the `A` button but it frequently selects more than just addresses and can lead to more wildcards than needed and can make it harder to find a unique match, it's a good double check though to see if you missed an obvious address*
+
+![image](https://user-images.githubusercontent.com/1423894/172211686-08880eaa-5747-40a3-9bbd-42090916fd2c.png)
+
+4. Now we click `Search All` at the bottom, if we find only one match like below, then we've got a good unique signature.
+If there are multiple matches we might need to select more instructions and search again. If we can't make a unique match even with a tremendous amount of the function selected we might need a different approach which will be discussed later.
+
+![image](https://user-images.githubusercontent.com/1423894/172211996-bd5f01f4-7f8f-4533-86f1-61069759f498.png)
+
+5. At this point it's ideal if we can check other binaries, such as comparing that this signature matches in both GoG 1.6.9 Windows and Steam 1.6.9 Windows or on Linux to check 1.6.12 from GoG/Humble and 1.6.13 from Steam... if you don't have multiple copies of the game though you'll just have to try your best to find what should be a good unique signature that doesn't depend on any addresses of jumps/calls/mov's or anything else that uses a relative or absolute address.
+
+6. Now we can go back to the Listing window, right click somewhere in the selected code and select `Copy Special`
+
+![image](https://user-images.githubusercontent.com/1423894/172212614-41197122-5f1c-4cc3-921d-bece6d4a57fc.png)
+
+7. We can select `Byte String (No Spaces)`
+
+![image](https://user-images.githubusercontent.com/1423894/172212714-062a2d3f-0e4b-4170-81c2-64f29b2c454e.png)
+
+8. And now the entire matched string (***including bytes we need to still wildcard***) will be copied to the clipboard, like so:
+```
+5589e557565381ecfc0101008b4508c7442404b3893d0889853cfefeff
+```
+
+9. From here we need to change the section(s) we determined needed a wildcard
+```
+5589e557565381ecfc0101008b4508c7442404????????89853cfefeff
+```
+
+10. And now we have the signature we need for the ZHL file, we can start that off like so:
+```c++
+"5589e557565381ecfc0101008b4508c7442404????????89853cfefeff":
+```
+
+11. And now we just need to define the function name
+```c++
+"5589e557565381ecfc0101008b4508c7442404????????89853cfefeff":
+cleanup __cdecl void AchievementTracker::LoadAchievementDescriptions(AchievementTracker *this);
+```
+- There's a couple special things here, we look at the function definition for its arguments but now we have to deal with some OS & compiler specific quirks
+![image](https://user-images.githubusercontent.com/1423894/172213421-5e2435ff-fe65-4bcd-b135-3709eb2df9fb.png)
+- Because this is Linux 32-bit there's a few possible calling styles but all `__thiscall` and `__cdecl` are simply `cdecl` style under Linux x86 32-bit. We do have to look to make sure the first arguments were not on a register (if they were it might be regparm style) but *most* of the Linux x86 32-bit calls are just cdecl. More info on the calling styles are available in `Global.zhl` and will be probably mentioned in a different Wiki article because it's more involved.
+- `cleanup` is required because it's required on all Linux & Mac calls, 32-bit and 64-bit, it's really only not defined on some Windows calls where there is some cases where the caller must do cleanup.
+
+
+# TODO
+
+TODO/WIP: Info about how to choose arguments & calling styles, talk about Windows binaries gotcha with ECX argument not being detected by default by Ghidra.
+
+TODO/WIP: Info about special ZHL matching capabilities like `.` `!` & generation capabilities like `noHook`, global variables and other features.
