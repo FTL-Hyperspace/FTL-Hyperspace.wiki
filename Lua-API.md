@@ -1,8 +1,9 @@
-We'll document Lua stuff here :smile: 
-
-TODO: Script class & loading on_init/on_load/on_internal_event/on_game_event
-
-TODO: Talk about Hyperspace basics
+#### Hooking events
+See [Scripts module & Event Control](Lua-Script-Module)
 
 #### Loading your lua script
 See [Lua Scripts from Hyperspace.xml](Hyperspace.xml#lua-scripts)
+
+#### Hyperspace API
+See [Hyperspace module](Lua-Hyperspace-Module)
+TODO: Talk about Hyperspace basics
