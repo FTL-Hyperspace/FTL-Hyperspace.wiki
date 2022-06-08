@@ -14,6 +14,7 @@ script.on_render_event(Defines.RenderEvents.LAYER_BACKGROUND, before_function, a
 ```
 
 `Defines.RenderEvents` table:
+
 "N/A" indicates this is a planned render event that has not been added yet, if you need it you can ask for it in an issue (enhancement) and it can be worked towards. Other unplanned events can also be asked for.
 | Available Since | Name | Description |
 | :--- | --- | --- |
@@ -35,3 +36,149 @@ script.on_render_event(Defines.RenderEvents.LAYER_BACKGROUND, before_function, a
 | 1.2.0 | MOUSE_CONTROL | Rendering at the highest layer above everything else where the mouse cursor is finally drawn |
 
 ## Internal Events
+
+## Other predefined values
+
+### SDL keys
+`Defines.SDL` table:
+
+For example `Defines.SDL.KEY_AMPERSAND`
+| Name | Description |
+| :--- | --- |
+| KEY_UNKNOWN | Unknown key was pressed |
+| KEY_0 | 0 key |
+| KEY_1 | 1 key |
+| KEY_2 | 2 key |
+| KEY_3 | 3 key |
+| KEY_4 | 4 key |
+| KEY_5 | 5 key |
+| KEY_6 | 6 key |
+| KEY_7 | 7 key |
+| KEY_8 | 8 key |
+| KEY_9 | 9 key |
+| KEY_AT | @ at-sign |
+| KEY_AMPERSAND | `&` Ampersand key |
+| KEY_ASTERISK | `*` Asterisk key |
+| KEY_BACKQUOTE | `` ` `` Backquote/Backtick key |
+| KEY_BACKSLASH | `\` Backslash key |
+| KEY_BACKSPACE | Backspace key |
+| KEY_BREAK | Break key (the "break" of "pause/break") |
+| KEY_CAPSLOCK | Capslock key |
+| KEY_CARET | `^` Caret key |
+| KEY_CLEAR | CLEAR key |
+| KEY_COLON | `:` COLON key |
+| KEY_COMMA | `,` COMMA key |
+| KEY_COMPOSE | COMPOSE key |
+| KEY_DELETE | DELETE key |
+| KEY_DOLLAR | `$` DOLLAR key |
+| KEY_DOWN | DOWN Arrow key |
+| KEY_END | END key |
+| KEY_EQUALS | `=` EQUALS key |
+| KEY_ESCAPE | ESCAPE key |
+| KEY_EURO | EURO key |
+| KEY_EXCLAIM | `!` Exclamation point/mark key |
+| KEY_F1 | F1 key |
+| KEY_F2 | F2 key |
+| KEY_F3 | F3 key |
+| KEY_F4 | F4 key |
+| KEY_F5 | F5 key |
+| KEY_F6 | F6 key |
+| KEY_F7 | F7 key |
+| KEY_F8 | F8 key |
+| KEY_F9 | F9 key |
+| KEY_F10 | F10 key |
+| KEY_F11 | F11 key |
+| KEY_F12 | F12 key |
+| KEY_F13 | F13 key |
+| KEY_F14 | F14 key |
+| KEY_F15 | F15 key |
+| KEY_GREATER | `>` GREATER key |
+| KEY_HASH | `#` HASH key |
+| KEY_HELP | HELP key |
+| KEY_HOME | HOME key |
+| KEY_INSERT | INSERT key |
+| KEY_KP0 | Numpad `0` key |
+| KEY_KP1 | Numpad `1` key |
+| KEY_KP2 | Numpad `2` key |
+| KEY_KP3 | Numpad `3` key |
+| KEY_KP4 | Numpad `4` key |
+| KEY_KP5 | Numpad `5` key |
+| KEY_KP6 | Numpad `6` key |
+| KEY_KP7 | Numpad `7` key |
+| KEY_KP8 | Numpad `8` key |
+| KEY_KP9 | Numpad `9` key |
+| KEY_KP_PERIOD | Numpad `.` period key |
+| KEY_KP_DIVIDE | Numpad `/` divide key |
+| KEY_KP_MULTIPLY | Numpad `*` multiply key |
+| KEY_KP_MINUS | Numpad `-` minus key |
+| KEY_KP_PLUS | Numpad `+` plus key |
+| KEY_KP_ENTER | Numpad Enter key |
+| KEY_KP_EQUALS | Numpad `=` Equals key |
+| KEY_LALT | Left ALT key |
+| KEY_LCTRL | Left CTRL key |
+| KEY_LEFT | LEFT Arrow key |
+| KEY_LEFTBRACKET | `[` key |
+| KEY_LEFTPAREN | `(` key |
+| KEY_LESS | LESS key |
+| KEY_LMETA | Left META key |
+| KEY_LSHIFT | Left SHIFT key |
+| KEY_LSUPER | Left SUPER key |
+| KEY_MENU | Menu/Context Menu key |
+| KEY_MINUS | `-` key |
+| KEY_MODE | MODE key |
+| KEY_NUMLOCK | NUMLOCK key |
+| KEY_PAGEDOWN | PAGE DOWN key |
+| KEY_PAGEUP | PAGE UP key |
+| KEY_PAUSE | PAUSE key (of "pause/break") |
+| KEY_PERIOD | `.` key |
+| KEY_PLUS | `+` key |
+| KEY_POWER | POWER key |
+| KEY_PRINTSCREEN | PRINT SCREEN key |
+| KEY_QUESTION | `?` key |
+| KEY_QUOTEDBL | `"` key |
+| KEY_QUOTE | `'` key |
+| KEY_RALT | Right ALT key |
+| KEY_RCTRL | Right CTRL key |
+| KEY_RETURN | RETURN key |
+| KEY_RIGHT | RIGHT Arrow key |
+| KEY_RIGHTBRACKET | `]` key |
+| KEY_RIGHTPAREN | `)` key |
+| KEY_RMETA | Right META key |
+| KEY_RSHIFT | Right SHIFT key |
+| KEY_RSUPER | Right SUPER key |
+| KEY_SCROLLOCK | SCROL LOCK key |
+| KEY_SEMICOLON | `;` key |
+| KEY_SLASH | `/` key |
+| KEY_SPACE | SPACE key |
+| KEY_SYSREQ | System Request key |
+| KEY_TAB | TAB key |
+| KEY_UNDERSCORE | `_` key |
+| KEY_UNDO | UNDO key (this is not ctrl+z) |
+| KEY_UP | UP Arrow key |
+| KEY_a | a key |
+| KEY_b | b key |
+| KEY_c | c key |
+| KEY_d | d key |
+| KEY_e | e key |
+| KEY_f | f key |
+| KEY_g | g key |
+| KEY_h | h key |
+| KEY_i | i key |
+| KEY_j | j key |
+| KEY_k | k key |
+| KEY_l | l key |
+| KEY_m | m key |
+| KEY_n | n key |
+| KEY_o | o key |
+| KEY_p | p key |
+| KEY_q | q key |
+| KEY_r | r key |
+| KEY_s | s key |
+| KEY_t | t key |
+| KEY_u | u key |
+| KEY_v | v key |
+| KEY_w | w key |
+| KEY_x | x key |
+| KEY_y | y key |
+| KEY_z | z key |
+
