@@ -36,6 +36,27 @@ script.on_render_event(Defines.RenderEvents.LAYER_BACKGROUND, before_function, a
 | 1.2.0 | MOUSE_CONTROL | Rendering at the highest layer above everything else where the mouse cursor is finally drawn |
 
 ## Internal Events
+Defines for referencing a specific game engine internal event for hooking with `script.on_internal_event(`
+
+You access these with `Defines.InternalEvents.NAME_OF_EVENT_HERE` in your code.
+They are only used for the `on_internal_event` method.
+
+For example, doing something every tick:
+```lua
+script.on_internal_event(Defines.InternalEvents.ON_TICK, callback_function)
+```
+
+_**NOTE:** Currently internal events do not expect any arguments or return values from an event but this will change in future versions_
+
+`Defines.InternalEvents` table:
+
+| Available Since | Name | Arguments | Must Return | Description |
+| :--- | --- | --- | --- | --- |
+| 1.2.0 | ON_TICK | `None` | `None` | Run code every in-game tick (frame), use in combination with other events to turn logic on and off in your code that runs every tick |
+| N/A | ~~ON_INIT~~ | ~~`None`~~ | ~~`None`~~ | ~~Run code on the start of a run (and loading a run), currently handled by `script.on_init` this internal event will potentially replace it~~ |
+| N/A | ~~ON_LOAD~~ | ~~`None`~~ | ~~`None`~~ | ~~Run code after the game is loaded (currently after hyperspace.xml is initialized but might change to on main menu loading so all Lua is ready first), currently handled by `script.on_load` this internal event will potentially replace it~~ |
+| N/A | ~~ON_KEY_DOWN~~ | ~~[`Defines.SDL`](#sdl-keys)` Key`~~ | ~~`None`~~ | ~~Detect keyboard key presses in the game~~ |
+| N/A | ~~PLAYERSHIP_ON_HULL_DAMAGE~~ | ~~`int damage`~~ | ~~`int` hull value~~ | ~~Detect damage to the player ship & return a value of the final hull hitpoints, returning 0 will blow up the ship. Receiving a negative value implies healing~~ |
 
 ## Other predefined values
 
