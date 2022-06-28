@@ -81,9 +81,9 @@ Extends [Targetable](#targetable) & Collidable
 - `int :GetOxygenPercentage()` Ship's overall oxygen percentage (not per-room)
 - `CrewMember* :GetSelectedCrewPoint(int x, int y, bool intruder)`
 - `ShieldPower :GetShieldPower()`
-- `ShipSystem* :GetSystem(int systemId)`
+- [`ShipSystem*`](#shipsystem) `:GetSystem(int systemId)`
    - You can also just access the system directly with fields below if it's one of the vanilla systems like `oxygenSystem` `medbaySystem` etc... but custom systems like Temporal currently need to be accessed by id.
-- `ShipSystem* :GetSystemInRoom(int roomId)`
+- [`ShipSystem*`](#shipsystem) `:GetSystemInRoom(int roomId)`
    - Returns the system in a specific room id
 - `int :GetSystemPower(int systemId)`
    - How much power is assigned to this system
@@ -135,7 +135,7 @@ Extends [Targetable](#targetable) & Collidable
 - `int` `.iShipId`
    - **Read-only**
    - The ship's ID
-- `ShipSystem*[]` `.vSystemList`
+- [`ShipSystem*[]`](#shipsystem) `.vSystemList`
    - **Read-only** currently, however we might need to explore if this would be a safe way to remove a system
    - Fields under this object may still be mutable (see their docs).
    - Holds a vector (array in lua) of ship systems that you can iterate over
