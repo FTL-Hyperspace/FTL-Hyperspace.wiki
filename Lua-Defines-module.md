@@ -53,6 +53,7 @@ _**NOTE:** Currently internal events do not expect any arguments or return value
 | Available Since | Name | Arguments | Must Return | Description |
 | :--- | --- | --- | --- | --- |
 | 1.2.0 | ON_TICK | `None` | `None` | Run code every in-game tick (frame), use in combination with other events to turn logic on and off in your code that runs every tick |
+| 1.2.0 | MAIN_MENU | `None` | `None` | Run code when the main menu opens |
 | N/A | ~~ON_INIT~~ | ~~`None`~~ | ~~`None`~~ | ~~Run code on the start of a run (and loading a run), currently handled by `script.on_init` this internal event will potentially replace it~~ |
 | N/A | ~~ON_LOAD~~ | ~~`None`~~ | ~~`None`~~ | ~~Run code after the game is loaded (currently after hyperspace.xml is initialized but might change to on main menu loading so all Lua is ready first), currently handled by `script.on_load` this internal event will potentially replace it~~ |
 | N/A | ~~ON_KEY_DOWN~~ | ~~[`Defines.SDL`](#sdl-keys)` Key`~~ | ~~`None`~~ | ~~Detect keyboard key presses in the game~~ |
