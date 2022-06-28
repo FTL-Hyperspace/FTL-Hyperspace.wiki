@@ -53,14 +53,15 @@ Extends [Targetable](#targetable) & Collidable
    - For now I'd always use this as such `Hyperspace.ships.enemy:CountCrewShipId(roomId, Hyperspace.ships.enemy.shipId)` (that is I'd use the same shipId as the ship you're making the call on anyways)
 - ~~`CrewDrone* :CreateCrewDrone(const DroneBlueprint *bp)`~~ Use Events
 - ~~`SpaceDrone* :CreateSpaceDrone(const DroneBlueprint *bp)`~~ Use Events
-- `bool :DamageArea(Pointf location, DamageParameter dmg, bool forceHit)`
+- `bool :DamageArea(Pointf location, DamageParameter dmg, bool force)`
    - I think this causes damage to a area like when a projectile hits but it's not tested yet, could possibly be used for bursts?
+   - `force` ignores room resistances.
 - `bool :DamageBeam(Pointf location1, Pointf location2, DamageParameter dmg)`
    - I think this cuts a beam across the ship but not sure if it renders a beam or not, could possibly be used for bursts?
 - ~~`bool :DamageCrew(CrewMember *crew, DamageParameter dmg)`~~
 - `int :DamageHull(int amount, bool force)`
    - It directly damages the hull? What's more to say, I think negative numbers heal the hull. Could be cool for some random lifesaving or lifetaking mechanics that run mid-battle instead of during an event. Imagine if you could dump all power into hull integrity or something and lose 10% power for the rest of the fight but gain 10% hull, could be fun!
-   - No clue what the "force" damage does yet, if someone finds out please let a HS dev know to update this part of the wiki
+   - `force` ignores room resistances.
 - `void :DamageSystem(int systemId, DamageParameter damage)`
 - `bool :DoSensorsProvide(int vision)`
    - Not sure what `vision` is yet, not sure if it's a room id or something (please provide info)
