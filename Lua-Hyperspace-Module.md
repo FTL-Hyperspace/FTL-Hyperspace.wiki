@@ -74,7 +74,7 @@ Extends [Targetable](#targetable) & Collidable
    - Not sure what this represents since it's on a "ship" level instead of a projectile level or something, maybe it's timing dependent or something. If you figure it out, let us know.
 - `int :GetDroneCount()`
    - Not sure if this is active drones or just all drones, I'm assuming it's all drones belonging to the ship (but not enemy drones).
-- `Drone*[] :GetDroneList()`
+- [`Drone*[]`](#drone) `:GetDroneList()`
    - Returns the list of Drones for this ship, the `std::vector` it returns can be accessed like an array in Lua
 - `int :GetFireCount(int roomId)` Get number of fires in a room, could be quite useful for computing damage of multiple fires
 - ~~`std::vector<CrewMember*> :GetLeavingCrew(bool intruders)`~~
@@ -224,7 +224,7 @@ Extends [Targetable](#targetable) & Collidable
    - **read-only**
    - Note: Vectors start at index 0, unlike normal arrays in Lua
 - `bool` `.bHighlightCrew`
-- ~~`Drone*[]` `.droneTrash`~~
+- ~~[`Drone*[]`](#drone) `.droneTrash`~~
 - ~~`SpaceDrone*[]` `.spaceDrones`~~
 - ~~`SpaceDrone*[]` `.newDroneArrivals`~~
 - ~~`int` `.bpCount`~~
@@ -423,12 +423,12 @@ No additional items over base `ShipSystem`
 **Extends [`ShipSystem`](#shipsystem)**
 
 ### Methods
-- `bool` `:DePowerDrone(Drone *drone, bool unknown)`
+- `bool` `:DePowerDrone(Drone* drone, bool unknown)`
 - `void` `:RemoveDrone(int slot)`
 - `void` `:SetBonusPower(int amount, int permanentPower)`
 
 ### Fields
-- `Drone*[]` `.drones`
+- [`Drone*[]`](#drone) `.drones`
    - Vector starts at index 0 not 1.
 - `int` `.drone_count`
 - `int` `.drone_start`
