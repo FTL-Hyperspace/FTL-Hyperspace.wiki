@@ -249,21 +249,21 @@ Extends [Targetable](#targetable) & Collidable
 ***Not yet exposed***
 
 ##### Methods
-- ~~`Pointf GetWorldCenterPoint()`~~
-- ~~`Pointf GetRandomTargettingPoint(bool unk)`~~
-- ~~`std::vector<Pointf> GetAllTargettingPoints()`~~
-- ~~`Globals::Ellipse GetShieldShape()`~~
-- ~~`ShieldPower GetShieldPower()`~~
-- ~~`int GetSpaceId()`~~
-- ~~`Pointf GetSpeed()`~~
-- ~~`int GetOwnerId()`~~
-- ~~`int GetSelfId()`~~
-- ~~`bool IsCloaked()`~~
-- ~~`void DamageTarget(Pointf pos, DamageParameter damage)`~~
-- ~~`bool GetIsDying()`~~
-- ~~`bool GetIsJumping()`~~
-- ~~`bool ValidTarget()`~~
-- ~~`Globals::Rect GetShape()`~~
+- ~~`Pointf :GetWorldCenterPoint()`~~
+- ~~`Pointf :GetRandomTargettingPoint(bool unk)`~~
+- ~~`std::vector<Pointf> :GetAllTargettingPoints()`~~
+- ~~`Globals::Ellipse :GetShieldShape()`~~
+- ~~`ShieldPower :GetShieldPower()`~~
+- ~~`int :GetSpaceId()`~~
+- ~~`Pointf :GetSpeed()`~~
+- ~~`int :GetOwnerId()`~~
+- ~~`int :GetSelfId()`~~
+- ~~`bool :IsCloaked()`~~
+- ~~`void :DamageTarget(Pointf pos, DamageParameter damage)`~~
+- ~~`bool :GetIsDying()`~~
+- ~~`bool :GetIsJumping()`~~
+- ~~`bool :ValidTarget()`~~
+- ~~`Globals::Rect :GetShape()`~~
 
 ##### Fields
 - ~~`int` `.type`~~
