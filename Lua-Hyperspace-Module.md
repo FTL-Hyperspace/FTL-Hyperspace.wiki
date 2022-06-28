@@ -404,7 +404,7 @@ These are called either under `Hyperspace.ShipSystem` or an existing object (for
 - `int` `.computerLevel`
 
 ## Artillery System
-##### Extends [`ShipSystem`](#shipsystem)
+**Extends [`ShipSystem`](#shipsystem)**
 
 ### Fields
 - [`ProjectileFactory*`](#projectilefactory) `.projectileFactory`
