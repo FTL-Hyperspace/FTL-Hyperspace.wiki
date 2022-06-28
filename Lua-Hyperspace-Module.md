@@ -402,3 +402,11 @@ These are called either under `Hyperspace.ShipSystem` or an existing object (for
 - `bool` `.bTriggerIon`
 - ~~`std::vector<Animation>` `.damagingEffects`~~
 - `int` `.computerLevel`
+
+## Artillery System
+#### Extends [`ShipSystem`](#shipsystem)
+
+### Fields
+- [`ProjectileFactory*`](#projectilefactory) `.projectileFactory`
+- [`Targetable*`](#targetable) `.target`
+- `bool` `.bCloaked`
