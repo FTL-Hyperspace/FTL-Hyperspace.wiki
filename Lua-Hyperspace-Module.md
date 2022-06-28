@@ -11,10 +11,10 @@ All calls are under `Hyperspace`
 - `.ships.enemy` (See [`ShipManager`](#shipmanager) below)
 
 
-#### ShipManager
+## ShipManager
 Extends [Targetable](#targetable) & Collidable
 
-##### Methods
+### Methods
 - ~~`void :AddAugmentation(string augmentName)`~~ (Not yet available, suggested to do via events instead)
 - ~~`void :ClearShipInfo`~~
 - `int :GetAugmentationCount`
@@ -131,7 +131,7 @@ Extends [Targetable](#targetable) & Collidable
    - Teleport crew & get back the list of CrewMembers.
    - I think there might be something more you need to do to give them a destination so they don't simply get teleport-ed to space, *unless you know... that was the intention*.
 
-##### Fields
+### Fields
 - `int` `.iShipId`
    - **Read-only**
    - The ship's ID
@@ -245,10 +245,10 @@ Extends [Targetable](#targetable) & Collidable
 - ~~`ParticleEmitter*[]` `.fireExtinguishers`~~
 - ~~`bool` `.bWasSafe`~~
 
-#### Targetable
+## Targetable
 ***Not yet exposed***
 
-##### Methods
+### Methods
 - ~~`Pointf :GetWorldCenterPoint()`~~
 - ~~`Pointf :GetRandomTargettingPoint(bool unk)`~~
 - ~~`std::vector<Pointf> :GetAllTargettingPoints()`~~
@@ -265,7 +265,140 @@ Extends [Targetable](#targetable) & Collidable
 - ~~`bool :ValidTarget()`~~
 - ~~`Globals::Rect :GetShape()`~~
 
-##### Fields
+### Fields
 - ~~`int` `.type`~~
 - ~~`bool` `.hostile`~~
 - ~~`bool` `.targeted`~~
+
+## ShipSystem
+
+### Static methods
+These are called either under `Hyperspace.ShipSystem` or an existing object (for example you could call `Hyperspace.ShipSystem.GetLevelDescription(` or `Hyperspace.ships.player.oxygenSystem.GetLevelDescription(` with the same effect (although constructors probably don't make any sense to call in the second manner)
+- `Hyperspace.ShipSystem.ShipSystem()` Default Constructor
+- ~~`Hyperspace.ShipSystem.ShipSystem(int systemId, int roomId, int shipId, int startingPower)` Constructor~~
+- `string .GetLevelDescription(int systemId, int level, bool tooltip)`
+- `bool .IsSubsystem(int systemType)`
+- `int .NameToSystemId(string name)`
+- `string .SystemIdToName(int systemId)`
+
+### Methods
+- `void :SetSelected(int selectedState)`
+- `int :GetSelected()`
+- `bool :CompletelyDestroyed()`
+- `string* :GetName()`
+- `void :SetName(string name)`
+- `void :Repair()`
+   - Not sure if this is a function called every tick to cause repairs or what, probably not useful to lua
+- `bool :PartialRepair(float speed, bool autoRepair)`
+   - Cause a partial repair of a system (opposite of partialDamage) must be called every tick or else you will not see any change
+- `bool :PartialDamage(float amount)`
+   - Must be called every tick or else you will not see any change
+- `bool :NeedsRepairing()`
+- `bool :Functioning()`
+- `bool :CanBeSabotaged()`
+- `float :GetDamage()`
+- ~~`Location* :GetLocation()`~~
+- ~~`Location* :GetGridLocation()`~~
+- `void :SetDamage(float damage)`
+- `void :SetMaxDamage(float maxDamage)`
+- `void :SetLocation(Point position)`
+- `int :GetId()`
+- `bool :IsRoomBased()`
+- `int :GetRoomId()`
+- `bool :Ioned()`
+- `void :SetRoomId()`
+- `void :SetHackingLevel(int level)`
+- `void :ForceBatteryPower(int power)`
+- `void :RemoveBatteryPower()`
+- ~~`WeaponBlueprint* :GetWeaponInfo()`~~
+- ~~`string* :GetOverrideTooltip()`~~
+- `void :CheckMaxPower()`
+- `void :SetBonusPower(int amount, int permanentPower)`
+- `void :AddDamage(int amount)`
+- `bool :ForceDecreasePower(int powerLoss)`
+- `bool :ForceIncreasePower(int power)`
+- `void :StopHacking()`
+- `bool :GetNeedsPower()`
+- `bool :Clickable()`
+- `bool :Powered()`
+- ~~`void :ShipDestroyed()`~~
+- `void :AddLock(int lock)`
+- `void :ClearStatus()`
+- `bool :DamageOverTime(float damageIncrement)`
+- `bool :DecreasePower(bool force)`
+- `int :GetEffectivePower()`
+- `bool :GetLocked()`
+- `int :GetMaxPower()`
+- `int :GetPowerCap()`
+- `bool :IncreasePower(int amount, bool force)`
+- ~~`bool :Ioned(int num)`~~
+- `int :IsMannedBoost()`
+- `void :LockSystem(int lock)`
+- `void SetPowerCap(int cap)`
+- `int SetPowerLoss(int power)`
+- `bool UpgradeSystem(int amount)`
+   - Upgrading a system is basically the same as changing the max power of a system although I think max power might reset after a jump? Not sure haven't tested.
+   - I think negative upgrades (downgrades) are allowed, please report if they are not.
+
+### Fields
+
+- ~~`int` `.selectedState`~~
+- ~~`ShipObject` `._shipObj`~~
+- `float` `.fDamage`
+- `Point` `.pLoc`
+- `float` `.fMaxDamage`
+- `string` `.name`
+- `int` `.roomId`
+- `int` `.iRepairCount`
+- `int` `.iSystemType`
+- `bool` `.bNeedsManned`
+- `bool` `.bManned`
+- `int` `.iActiveManned`
+- `bool` `.bBoostable`
+- `std::pair<int, int>` `.powerState`
+- `int` `.iRequiredPower`
+- ~~`GL_Texture*` `.imageIcon`~~
+- ~~`GL_Primitive*` `.iconPrimitive`~~
+- ~~`GL_Primitive*` `.iconBorderPrimitive`~~
+- ~~`GL_Primitive*` `.iconPrimitives[20]`~~
+- ~~`CachedRect` `.partialDamageRect`~~
+- ~~`CachedRectOutline` `.lockOutline`~~
+- ~~`Globals::Rect` `.roomShape`~~
+- `bool` `.bOnFire`
+- `bool` `.bBreached`
+- `std::pair<int, int>` `.healthState`
+- `float` `.fDamageOverTime`
+- `float` `.fRepairOverTime`
+- `bool` `.damagedLastFrame`
+   - I don't know if this can be set to true per-frame to hold the damage over time progression counter, it might be able to freeze the graphic so it doesn't count down.
+- `bool` `.repairedLastFrame`
+   - I don't know if this can be set to true per-frame to hold the repair over time progression counter, it might be able to freeze the graphic so it doesn't count down.
+- `int` `.originalPower`
+- `bool` `.bNeedsPower`
+- `int` `.iTempPowerCap`
+- `int` `.iTempPowerLoss`
+- `int` `.iTempDividePower`
+- `int` `.iLockCount`
+- [`TimerHelper`](#timerhelper) `.lockTimer`
+- `bool` `.bExploded`
+- `bool` `.bOccupied`
+- `bool` `.bFriendlies`
+- `string` `.interiorImageName`
+- `GL_Primitive*` `.interiorImage`
+- `GL_Primitive*` `.interiorImageOn`
+- `GL_Primitive*` `.interiorImageManned`
+- `GL_Primitive*` `.interiorImageMannedFancy`
+- `int` `.lastUserPower`
+- `int` `.iBonusPower`
+- `int` `.iLastBonusPower`
+- `Pointf` `.location`
+- `int` `.bpCost`
+- [`AnimationTracker`](#animationtracker) `.flashTracker`
+- `int` `.maxLevel`
+- `int` `.iBatteryPower`
+- `int` `.iHackEffect`
+- `bool` `.bUnderAttack`
+- `bool` `.bLevelBoostable`
+- `bool` `.bTriggerIon`
+- ~~`std::vector<Animation>` `.damagingEffects`~~
+- `int` `.computerLevel`
