@@ -403,10 +403,39 @@ These are called either under `Hyperspace.ShipSystem` or an existing object (for
 - ~~`std::vector<Animation>` `.damagingEffects`~~
 - `int` `.computerLevel`
 
-## Artillery System
+## ArtillerySystem
 **Extends [`ShipSystem`](#shipsystem)**
 
 ### Fields
 - [`ProjectileFactory*`](#projectilefactory) `.projectileFactory`
 - [`Targetable*`](#targetable) `.target`
 - `bool` `.bCloaked`
+
+## EngineSystem
+**Extends [`ShipSystem`](#shipsystem)**
+No additional items over base `ShipSystem`
+
+## MedbaySystem
+**Extends [`ShipSystem`](#shipsystem)**
+No additional items over base `ShipSystem`
+
+## DroneSystem
+**Extends [`ShipSystem`](#shipsystem)**
+
+### Methods
+- `bool` `:DePowerDrone(Drone *drone, bool unknown)`
+- `void` `:RemoveDrone(int slot)`
+- `void` `:SetBonusPower(int amount, int permanentPower)`
+
+### Fields
+- `Drone*[]` `.drones`
+   - Vector starts at index 0 not 1.
+- `int` `.drone_count`
+- `int` `.drone_start`
+- [`Targetable*`](#targetable) `.targetShip`
+- `bool[]` `.userPowered`
+   - Vector starts at index 0 not 1.
+- `int` `.slot_count`
+- `int` `.iStartingBatteryPower`
+- `bool[]` `.repowerList`
+   - Vector starts at index 0 not 1.
