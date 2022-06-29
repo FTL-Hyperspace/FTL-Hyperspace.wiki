@@ -22,7 +22,7 @@ Extends [Targetable](#targetable) & Collidable
 - `string[] :GetAugmentationList`
    - Returns a `std::vector<std::string>` of augmentations, in Lua you can handle this as if it was an array of strings.
 - `float :GetAugmentationValue(string augmentName)`
-   - Returns the value of the augmentation, not exactly sure what this corresponds to.
+   - Returns the value of the augmentation, this corresponds to the value defined in blueprints.xml. If the ship has multiple, their values are added together.
 - `bool :HasAugmentation(string augmentName)`
 - `bool :HasEquipment(string equipmentName)`
 - ~~`void :RemoveAugmentation(string augmentName)`~~ (Disabled, probably preferred to be done via events)
@@ -31,7 +31,7 @@ Extends [Targetable](#targetable) & Collidable
 - `Pointf :GetRoomCenter(int roomId)`
    - Gets the room center point of a specific room id.
 - `std::pair<int, int> :GetAvailablePower()`
-   - Returns the available power, I think it's per room id so the first part of the pair is the room id and the second part is the available power in that room. There probably are easier ways to handle power information by checking the actual systems but this could be interesting for other purposes, maybe some sort of AI logic or something?
+   - First element of the pair is the maximum reactor power, the second element is the available reactor power.
 - ~~`:AddCrewMemberFromBlueprint`~~
 - ~~`:AddCrewMemberFromString`~~
 - ~~`:AddDrone`~~
@@ -49,8 +49,7 @@ Extends [Targetable](#targetable) & Collidable
 - `int :CountCrew(bool boarders)`
    - return count of crew on this ship, true for boarders false for regular crewmembers.
 - `int :CountCrewShipId(int roomId, int shipId)`
-   - Don't ask me why this is an option under `ship` but apparently you can count the crew on a different ship for some godforsaken reason rather than just using the other ship's object, we might clean this one up in the future so it's not so stupid and hide the "shipId" option.
-   - For now I'd always use this as such `Hyperspace.ships.enemy:CountCrewShipId(roomId, Hyperspace.ships.enemy.shipId)` (that is I'd use the same shipId as the ship you're making the call on anyways)
+   - Counts crew in a room. shipId corresponds to which ship owns the crewmembers, 0 being the player and 1 being the enemy.
 - ~~`CrewDrone* :CreateCrewDrone(const DroneBlueprint *bp)`~~ Use Events
 - ~~`SpaceDrone* :CreateSpaceDrone(const DroneBlueprint *bp)`~~ Use Events
 - `bool :DamageArea(Pointf location, DamageParameter dmg, bool force)`
@@ -61,10 +60,10 @@ Extends [Targetable](#targetable) & Collidable
 - ~~`bool :DamageCrew(CrewMember *crew, DamageParameter dmg)`~~
 - `int :DamageHull(int amount, bool force)`
    - It directly damages the hull? What's more to say, I think negative numbers heal the hull. Could be cool for some random lifesaving or lifetaking mechanics that run mid-battle instead of during an event. Imagine if you could dump all power into hull integrity or something and lose 10% power for the rest of the fight but gain 10% hull, could be fun!
-   - `force` ignores room resistances.
+   - `force` ignores whether or not the ship is jumping. If it is false and the ship is jumping, the damage will not be applied.
 - `void :DamageSystem(int systemId, DamageParameter damage)`
 - `bool :DoSensorsProvide(int vision)`
-   - Not sure what `vision` is yet, not sure if it's a room id or something (please provide info)
+   - `vision` is the sensor level.
 - `bool :DoorsFunction()`
    - Do the doors work or not
 - ~~`CrewMember* :FindCrew(const CrewBlueprint *bp)`~~ Not currently available, might choose never to make available because it might be better to lookup crew by name or something rather than their full CrewBlueprint
@@ -72,9 +71,10 @@ Extends [Targetable](#targetable) & Collidable
 - `CrewMember* :GetCrewmember(int slot, bool present)`
 - `int :GetDodgeFactor()`
 - `bool :GetDodged()`
-   - Not sure what this represents since it's on a "ship" level instead of a projectile level or something, maybe it's timing dependent or something. If you figure it out, let us know.
+   - Calculates whether a projectile should be dodged or not.
+   - Note: 5 calls of this method that return false while the player has fully upgraded, fully powered engines will unlock the achievement 'Astronomically Low Odds'.
 - `int :GetDroneCount()`
-   - Not sure if this is active drones or just all drones, I'm assuming it's all drones belonging to the ship (but not enemy drones).
+   - Returns the number of drone parts the ship has.
 - [`Drone*[]`](#drone) `:GetDroneList()`
    - Returns the list of Drones for this ship, the `std::vector` it returns can be accessed like an array in Lua
 - `int :GetFireCount(int roomId)` Get number of fires in a room, could be quite useful for computing damage of multiple fires
@@ -85,7 +85,7 @@ Extends [Targetable](#targetable) & Collidable
 - [`ShipSystem*`](#shipsystem) `:GetSystem(int systemId)`
    - You can also just access the system directly with fields below if it's one of the vanilla systems like `oxygenSystem` `medbaySystem` etc... but custom systems like Temporal currently need to be accessed by id.
 - [`ShipSystem*`](#shipsystem) `:GetSystemInRoom(int roomId)`
-   - Returns the system in a specific room id
+   - Returns the system in a specific room id. If there is no system in the room, returns 0.
 - `int :GetSystemPower(int systemId)`
    - How much power is assigned to this system
 - `int :GetSystemPowerMax(int systemId)`
@@ -101,33 +101,31 @@ Extends [Targetable](#targetable) & Collidable
 - `bool :IsCrewFull()`
 - `bool :IsCrewOverFull()`
 - `int :IsSystemHacked(int systemId)`
-   - I think this actually is a boolean not an int, need to double check
-   - Reports if system is hacked or not pretty simple
+   - Returns the "hacking level" of the system. 0 means there is no hacking drone on the system, 1 means there is a hacking drone attached but is not currently being hacked, 2 means there is a hacking drone and the system is being hacked.
 - `void :ModifyDroneCount(int drones)`
 - `void :ModifyMissileCount(int missiles)`
 - `void :ModifyScrapCount(int scrap, bool income)`
-   - Not sure what the "income" flag does or not
+   - `income` determines whether or not augments should be activated (e.g. Scrap Recovery Arm and Repair Arm).
 - `void :PrepareSuperBarrage()`
    - I do not know if this is safe to call
 - `void :PrepareSuperDrones()`
    - I do not know if this is safe to call
 - `void :RemoveItem(string name)`
-   - Remove an item by name, probably from ship's inventory? Not sure though.
+   - Remove an item by name (equivalent to removing via an event).
 - `void :ResetScrapLevel()`
 - `bool :RestoreCrewPositions()`
-   - I believe this is the same as hitting the button to return crew to their original positions, untested.
+   - Same as hitting the button to return crew to their original positions.
 - `CrewBlueprint :SelectRandomCrew(int seed, string racePreference)`
    - Select random crew from the ship *for ~~execution~~ selection of your diabolical plans*.
    - Not sure why there is a seed option, not sure if you should give it a fixed number or call `Hyperspace.random32()` for a nice random number.
 - `void :SetDestroyed()`
    - *Blow up the damn ship Jean-Luc!*
-   - Not sure if you need to also have the hull at 0 or not, but I think the hull being 0 happens to call SetDestroyed on the next game tick.
 - `void :SetSystemPowerLoss(int systemId, int powerLoss)`
    - Sets a power loss level, like from an event except can be done at any time regardless of an event.
 - `void :StartFire(int roomId)`
    - Yeah, it does *exactly what you think it does* [you monster](https://gfycat.com/complexcarefulant).
 - `bool :SystemFunctions(int systemId)`
-   - Reports if a system is working or not or broken I assume, not sure if it reports false if the system is unpowered or not
+   - Returns whether the system has any power assigned to it.
 - `CrewMember*[] :TeleportCrew(int roomId, bool intruders)`
    - Teleport crew & get back the list of CrewMembers.
    - I think there might be something more you need to do to give them a destination so they don't simply get teleport-ed to space, *unless you know... that was the intention*.
@@ -135,7 +133,7 @@ Extends [Targetable](#targetable) & Collidable
 ### Fields
 - `int` `.iShipId`
    - **Read-only**
-   - The ship's ID
+   - The ship's ID (0 is player, 1 is enemy)
 - [`ShipSystem*[]`](#shipsystem) `.vSystemList`
    - **Read-only** currently, however we might need to explore if this would be a safe way to remove a system
    - Fields under this object may still be mutable (see their docs).
