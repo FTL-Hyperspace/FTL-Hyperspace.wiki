@@ -57,6 +57,12 @@ Extends [Targetable](#targetable) & Collidable
    - `force` ignores room resistances.
 - `bool :DamageBeam(Pointf location1, Pointf location2, DamageParameter dmg)`
    - I think this cuts a beam across the ship but not sure if it renders a beam or not, could possibly be used for bursts?
+###### Example
+```lua
+local damage = Hyperspace.Damage()
+damage.iDamage = 1
+Hyperspace.ships.player:DamageBeam(Hyperspace.ships.player:GetRandomRoomCenter(), Hyperspace.ships.player:GetRandomRoomCenter(), damage)
+```
 - ~~`bool :DamageCrew(CrewMember *crew, DamageParameter dmg)`~~
 - `int :DamageHull(int amount, bool force)`
    - It directly damages the hull? What's more to say, I think negative numbers heal the hull. Could be cool for some random lifesaving or lifetaking mechanics that run mid-battle instead of during an event. Imagine if you could dump all power into hull integrity or something and lose 10% power for the rest of the fight but gain 10% hull, could be fun!
