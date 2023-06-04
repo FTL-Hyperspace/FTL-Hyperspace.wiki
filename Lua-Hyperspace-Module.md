@@ -444,3 +444,141 @@ No additional items over base `ShipSystem`
 - `int` `.iStartingBatteryPower`
 - `bool[]` `.repowerList`
    - Vector starts at index 0 not 1.
+
+## Drone
+
+### Methods
+- `void OnInit()`
+- `void OnLoop()`
+- `void OnDestroy()`
+- `void SetPowered(bool _powered)`
+- `void SetInstantPowered()`
+- `bool GetPowered()`
+- `void SetCurrentShip(int shipId)`
+- `void SetDeployed(bool _deployed)`
+- `void SetDestroyed(bool dead, bool setTimer)`
+- `void SetHacked(int level)`
+- `bool GetDeployed()`
+- `bool NeedsRoom()`
+- `void SetSlot(int room, int slot)`
+- `bool Destroyed()`
+- `Point GetWorldLocation()`
+- `void SetWorldLocation(Point point)`
+- `Slot *GetDroneSlot(Drone *drone)`
+- `int GetDroneHealth()`
+- `int GetRequiredPower()`
+- `void RenderIcon()`
+- `std::string *GetName(Drone *drone)`
+- `bool CanBeDeployed()`
+- `bool RecallOnJump()`
+- `bool CanBeRecovered()`
+- `void SaveState(int fh)`
+- `void LoadState(int fh)`
+- `void BlowUp(bool silent)`
+- `bool GetStunned()`
+
+### Fields
+- `int` `.iShipId`
+   - **Read-only**
+- `int` `.selfId`
+- `bool` `.powered`
+- `int` `.powerRequired`
+- `bool` `.deployed`
+- `int` `.type`
+- [`DroneBlueprint`](#droneblueprint) `.blueprint`
+   - **Read-only**
+- `bool` `.bDead`
+- `int` `.iBonusPower`
+- `bool` `.poweredAtLocation`
+- `float` `.destroyedTimer`
+- `int` `.iHackLevel`
+- `float` `.hackTime`
+
+## SpaceDrone
+**Extends [`Drone`](#drone)**
+
+### Methods
+- `void PickDestination()`
+- `void PickTarget()`
+- `bool HasTarget()`
+- `bool ValidTarget()`
+- `float GetWeaponCooldown()`
+- `void RandomizeStartingPosition()`
+- `bool HideUnderOwner()`
+- `Projectile *GetNextProjectile()`
+- `void SetMovementTarget(Targetable *target)`
+- `void SetWeaponTarget(Targetable *target)`
+- `bool ValidTargetObject(Targetable *target)`
+- `void OnRender(int space)`
+- `void RenderDrone()`
+- `std::string *GetTooltip(SpaceDrone *drone)`
+- `Pointf GetWorldCenterPoint()`
+- `void SetCurrentLocation(Pointf pos)`
+- `void MouseMove(int mX, int mY)`
+- `Pointf GetRandomTargettingPoint(bool unk)`
+- [`Globals::Ellipse`](#globals) `*GetShieldShape(SpaceDrone *drone)`
+- `int GetSpaceId()`
+- `Pointf GetSpeed()`
+- `int GetOwnerId()`
+- `int GetSelfId()`
+- `CollisionResponse CollisionMoving(Pointf start, Pointf finish, Damage damage, bool raytrace)`
+- `bool DamageBeam(Pointf pos1, Pointf pos2, Damage damage)`
+- `bool DamageArea(Pointf pos, Damage damage, bool unk)`
+- `BoarderDrone *GetBoardingDrone()`
+- `void SetDeployed(bool deployed)`
+- `float UpdateAimingAngle(Pointf location, float percentage, float forceDesired)`
+
+### Fields
+- [`Targetable`](#targetable) `._targetable`
+- `Collideable` `._collideable`
+- `int` `.currentSpace`
+- `int` `.destinationSpace`
+- `Pointf` `.currentLocation`
+- `Pointf` `.lastLocation`
+- `Pointf` `.destinationLocation`
+- `Pointf` `.pointTarget`
+- `Animation` `.explosion`
+- [`Targetable`](#targetable) `.*weaponTarget`
+- `Pointf` `.targetLocation`
+- `Pointf` `.targetSpeed`
+- [`Targetable`](#targetable) `.*movementTarget`
+- `Pointf` `.speedVector`
+- `bool` `.poweredLastFrame`
+- `bool` `.deployedLastFrame`
+- `bool` `.bFire`
+- `float` `.pause`
+- `float` `.additionalPause`
+- `float` `.weaponCooldown`
+- `float` `.current_angle`
+- `float` `.aimingAngle`
+- `float` `.lastAimingAngle`
+- `float` `.desiredAimingAngle`
+- `DamageMessage` `.message`
+- `Animation` `.weapon_animation`
+- `WeaponBlueprint` `.weaponBlueprint`
+   - **Read-only**
+- `int` `.lifespan`
+- `bool` `.bLoadedPosition`
+- `bool` `.bDisrupted`
+- `float` `.hackAngle`
+- `float` `.ionStun`
+- `Pointf` `.beamCurrentTarget`
+- `Pointf` `.beamFinalTarget`
+- `float` `.beamSpeed`
+- `Animation` `.hackSparks`
+
+## DroneBlueprint
+**Extends [`Blueprint`](#blueprint)**
+
+### Fields
+**All fields are read-only**
+- `std::string` `.typeName`
+- `int` `.level`
+- `int` `.targetType`
+- `int` `.power`
+- `float` `.cooldown`
+- `int` `.speed`
+- `int` `.dodge`
+- `std::string` `.weaponBlueprint`
+- `std::string` `.droneImage`
+- `std::string` `.combatIcon`
