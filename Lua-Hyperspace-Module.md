@@ -250,6 +250,11 @@ Hyperspace.ships.player:DamageBeam(Hyperspace.ships.player:GetRandomRoomCenter()
 - ~~`int` `.minBeaconHealth`~~
 - ~~`ParticleEmitter*[]` `.fireExtinguishers`~~
 - ~~`bool` `.bWasSafe`~~
+- `ShipManager_Extend` `.extend`
+  - **Since 1.4.0**
+- LUA table `.table`
+  - **Since 1.4.0**
+  - A modifiable table of arbitrary data which exists and long as the object it belongs to
 
 ## Targetable
 ***Not yet exposed***
@@ -410,6 +415,11 @@ These are called either under `Hyperspace.ShipSystem` or an existing object (for
 - `bool` `.bTriggerIon`
 - ~~`std::vector<Animation>` `.damagingEffects`~~
 - `int` `.computerLevel`
+- `ShipSystem_Extend` `.extend`
+  - **Since 1.4.0**
+- LUA table `.table`
+  - **Since 1.4.0**
+  - A modifiable table of arbitrary data which exists and long as the object it belongs to
 
 ## ArtillerySystem
 **Extends [`ShipSystem`](#shipsystem)**
