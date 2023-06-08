@@ -192,7 +192,8 @@ Hyperspace.ships.player:DamageBeam(Hyperspace.ships.player:GetRandomRoomCenter()
 - `int` `.fuel_count`
    - **read-only** use the modify method if you really want to change this
 - ~~`bool` `.hostile_ship`~~
-- ~~`bool` `.bDestroyed`~~
+- `bool` `.bDestroyed`
+   - **Since 1.4.0**
 - `int` `.iLastDamage`
    - **read-only** (not sure if it's safe to make this editable)
 - ~~`AnimationTracker` `.jumpAnimation`~~
