@@ -26,9 +26,12 @@ script.on_render_event(Defines.RenderEvents.LAYER_BACKGROUND, before_function, a
 | 1.2.0 | LAYER_ASTEROIDS | The space asteroids layer, in front of the the space foreground |
 | 1.2.0 | LAYER_PLAYER | The player ship, you can render things on top the player ship by using the after method of the callbacks |
 | N/A | ~~LAYER_ENEMY~~ | ~~The enemy ship~~ |
+| 1.4.0 | SHIP_MANAGER | `before_function` is equivalent to `roomAnim` layer 3, `after_function` is equivalent to `roomAnim` layer 4 |
 | N/A | ~~PROJECTILE~~ | ~~Projectile rendering, not a layer but per each individual projectile~~ |
 | N/A | ~~SHIELDS_BASE~~ | ~~Shield base rendering (not sure if player & enemy yet)~~ |
-| N/A | ~~SHIP_FLOOR~~ | ~~Ship floor rendering~~ |
+| 1.4.0 | SHIP_FLOOR | Equivalent to `roomAnim` layer 0 |
+| 1.4.0 | SHIP_BREACHES | Equivalent to `roomAnim` layer 1 |
+| 1.3.0 | SHIP_SPARKS| Equivalent to `roomAnim` layer 2 |
 | N/A | ~~SHIP_EXPLOSION~~ | ~~Probably affects both player & enemy, I think this is when the ship is destroyed~~ |        
 | 1.2.0 | LAYER_FRONT | In front of player ship, where asteroids above the ship are rendered but you can draw whatever you want |
 | N/A | ~~PAUSE~~ | ~~Pause menu rendering, might be useful for also stopping some other renders~~ |
