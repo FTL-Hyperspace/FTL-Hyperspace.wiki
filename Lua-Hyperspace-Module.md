@@ -319,6 +319,8 @@ These are called either under `Hyperspace.ShipSystem` or an existing object (for
 - ~~`WeaponBlueprint* :GetWeaponInfo()`~~
 - ~~`string* :GetOverrideTooltip()`~~
 - `void :CheckMaxPower()`
+- `void :CheckForRepower()`
+  - **Since 1.4.0**
 - `void :SetBonusPower(int amount, int permanentPower)`
 - `void :AddDamage(int amount)`
 - `bool :ForceDecreasePower(int powerLoss)`
