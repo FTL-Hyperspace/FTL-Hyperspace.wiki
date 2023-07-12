@@ -11,6 +11,27 @@ All calls are under `Hyperspace`
 - `.ships.enemy` (See [`ShipManager`](#shipmanager) below)
 
 
+## Global
+
+### Methods
+- `Global .GetInstance()`
+   - Returns the main instance of `Global`. Always use this to access any members and methods belonging to this class.
+- `ShipManager :GetShipManager(int iShipId)`
+   - Returns the instance of `ShipManager` associated with the given ID (can be 0 or 1). If a ship does not exist for the given ID, returns `nil`.
+- `CApp :GetCApp()`
+   - Returns the main instance of `CApp`. Always use this to access any members and methods belonging to the `CApp` class.
+- `BlueprintManager :GetBlueprints()`
+   - Returns the main instance of `BlueprintManager`. Always use this to access any members and methods belonging to the `BlueprintManager` class.
+- `SoundControl :GetSoundControl()`
+   - Returns the main instance of `SoundControl`. Always use this to access any members and methods belonging to the `SoundControl` class.
+- `AnimationControl :GetAnimationControl()`
+   - Returns the main instance of `AnimationControl`. Always use this to access any members and methods belonging to the `AnimationControl` class.
+   
+### Fields
+- `int` `.currentSeed`
+   - **Read-only**
+   - The seed for the run.
+
 ## ShipManager
 Extends [Targetable](#targetable) & Collidable
 
