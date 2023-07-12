@@ -616,3 +616,208 @@ No additional items over base `ShipSystem`
 - `std::string` `.weaponBlueprint`
 - `std::string` `.droneImage`
 - `std::string` `.combatIcon`
+
+## CrewStat
+
+### Fields
+- `int` `.MAX_HEALTH`
+- `int` `.STUN_MULTIPLIER`
+- `int` `.MOVE_SPEED_MULTIPLIER`
+- `int` `.REPAIR_SPEED_MULTIPLIER`
+- `int` `.DAMAGE_MULTIPLIER`
+- `int` `.RANGED_DAMAGE_MULTIPLIER`
+- `int` `.DOOR_DAMAGE_MULTIPLIER`
+- `int` `.FIRE_REPAIR_MULTIPLIER`
+- `int` `.SUFFOCATION_MODIFIER`
+- `int` `.FIRE_DAMAGE_MULTIPLIER`
+- `int` `.OXYGEN_CHANGE_SPEED`
+- `int` `.DAMAGE_TAKEN_MULTIPLIER`
+- `int` `.CLONE_SPEED_MULTIPLIER`
+- `int` `.PASSIVE_HEAL_AMOUNT`
+- `int` `.TRUE_PASSIVE_HEAL_AMOUNT`
+- `int` `.TRUE_HEAL_AMOUNT`
+- `int` `.PASSIVE_HEAL_DELAY`
+- `int` `.ACTIVE_HEAL_AMOUNT`
+- `int` `.SABOTAGE_SPEED_MULTIPLIER`
+- `int` `.ALL_DAMAGE_TAKEN_MULTIPLIER`
+- `int` `.HEAL_SPEED_MULTIPLIER`
+- `int` `.HEAL_CREW_AMOUNT`
+- `int` `.DAMAGE_ENEMIES_AMOUNT`
+- `int` `.BONUS_POWER`
+- `int` `.POWER_DRAIN`
+- `int` `.ESSENTIAL`
+- `int` `.CAN_FIGHT`
+- `int` `.CAN_REPAIR`
+- `int` `.CAN_SABOTAGE`
+- `int` `.CAN_MAN`
+- `int` `.CAN_TELEPORT`
+- `int` `.CAN_SUFFOCATE`
+- `int` `.CONTROLLABLE`
+- `int` `.CAN_BURN`
+- `int` `.IS_TELEPATHIC`
+- `int` `.RESISTS_MIND_CONTROL`
+- `int` `.IS_ANAEROBIC`
+- `int` `.CAN_PHASE_THROUGH_DOORS`
+- `int` `.DETECTS_LIFEFORMS`
+- `int` `.CLONE_LOSE_SKILLS`
+- `int` `.POWER_DRAIN_FRIENDLY`
+- `int` `.DEFAULT_SKILL_LEVEL`
+- `int` `.POWER_RECHARGE_MULTIPLIER`
+- `int` `.HACK_DOORS`
+- `int` `.NO_CLONE`
+- `int` `.NO_SLOT`
+- `int` `.NO_AI`
+- `int` `.VALID_TARGET`
+- `int` `.CAN_MOVE`
+- `int` `.TELEPORT_MOVE`
+- `int` `.TELEPORT_MOVE_OTHER_SHIP`
+- `int` `.SILENCED`
+- `int` `.LOW_HEALTH_THRESHOLD`
+- `int` `.CREW_SLOTS`
+- `int` `.ACTIVATE_WHEN_READY`
+- `int` `.STAT_BOOST`
+- `int` `.DEATH_EFFECT`
+- `int` `.POWER_EFFECT`
+- `int` `.POWER_MAX_CHARGES`
+- `int` `.POWER_CHARGES_PER_JUMP`
+- `int` `.POWER_COOLDOWN`
+- `int` `.TRANSFORM_RACE`
+
+## StatBoostDefinition
+
+### Fields
+- `CrewStat` `.stat`
+- `float` `.amount`
+- `BoostType` `.boostType`
+    - Valid values:
+        - `Hyperspace.StatBoostDefinition.BoostType.MULT`
+        - `Hyperspace.StatBoostDefinition.BoostType.FLAT`
+        - `Hyperspace.StatBoostDefinition.BoostType.ADD`
+        - `Hyperspace.StatBoostDefinition.BoostType.SET`
+        - `Hyperspace.StatBoostDefinition.BoostType.FLIP`
+        - `Hyperspace.StatBoostDefinition.BoostType.SET_VALUE`
+        - `Hyperspace.StatBoostDefinition.BoostType.MIN`
+        - `Hyperspace.StatBoostDefinition.BoostType.MAX`
+        - `Hyperspace.StatBoostDefinition.BoostType.REPLACE_GROUP`
+        - `Hyperspace.StatBoostDefinition.BoostType.REPLACE_POWER`
+- `BoostSource` `.boostSource`
+    - Valid values:
+        - `Hyperspace.StatBoostDefinition.BoostSource.CREW`
+        - `Hyperspace.StatBoostDefinition.BoostSource.AUGMENT`
+- `ShipTarget` `.shipTarget`
+    - Valid values:
+        - `Hyperspace.StatBoostDefinition.ShipTarget.PLAYER_SHIP`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.ENEMY_SHIP`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.CURRENT_ALL`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.CURRENT_ROOM`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.OTHER_ALL`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.ORIGINAL_SHIP`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.ORIGINAL_OTHER_SHIP`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.CREW_TARGET`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.TARGETS_ME`
+        - `Hyperspace.StatBoostDefinition.ShipTarget.ALL`
+- `SystemRoomTarget` `.systemRoomTarget`
+    - Valid values:
+        - `Hyperspace.StatBoostDefinition.SystemRoomTarget.ALL`
+        - `Hyperspace.StatBoostDefinition.SystemRoomTarget.NONE`
+- `CrewTarget` `.crewTarget`
+    - Valid values:
+        - `Hyperspace.StatBoostDefinition.CrewTarget.ALLIES`
+        - `Hyperspace.StatBoostDefinition.CrewTarget.ENEMIES`
+        - `Hyperspace.StatBoostDefinition.CrewTarget.SELF`
+        - `Hyperspace.StatBoostDefinition.CrewTarget.ALL`
+        - `Hyperspace.StatBoostDefinition.CrewTarget.CURRENT_ALLIES`
+        - `Hyperspace.StatBoostDefinition.CrewTarget.CURRENT_ENEMIES`
+        - `Hyperspace.StatBoostDefinition.CrewTarget.ORIGINAL_ALLIES`
+        - `Hyperspace.StatBoostDefinition.CrewTarget.ORIGINAL_ENEMIES`
+- `DroneTarget` `.droneTarget`
+    - Valid values:
+        - `Hyperspace.StatBoostDefinition.DroneTarget.DRONES`
+        - `Hyperspace.StatBoostDefinition.DroneTarget.CREW`
+        - `Hyperspace.StatBoostDefinition.DroneTarget.ALL`
+- `bool` `.value`
+- `std::string` `.stringValue`
+- `bool` `.isBool`
+- `int` `.priority`
+- `float` `.duration`
+- `bool` `.jumpClear`
+- `bool` `.cloneClear`
+- `std::string` `.boostAnim`
+- `RoomAnimDef` `.roomAnim`
+- `bool` `.affectsSelf`
+- `std::vector<std::string>` `.whiteList`
+- `std::vector<std::string>` `.blackList`
+- `std::vector<std::string>` `.systemRoomReqs`
+- `std::vector<std::string>` `.systemList`
+- `std::vector<StatBoostDefinition*>` `.providedStatBoosts`
+- `ActivatedPowerDefinition` `.powerChange`
+- `std::unordered_set<ActivatedPowerDefinition*>` `.powerWhitelist`
+- `std::unordered_set<ActivatedPowerDefinition*>` `.powerBlacklist`
+- `std::unordered_set<ActivatedPowerDefinition*>` `.powerResourceWhitelist`
+- `std::unordered_set<ActivatedPowerDefinition*>` `.powerResourceBlacklist`
+- `std::unordered_set<unsigned int>` `.powerGroupWhitelist`
+- `std::unordered_set<unsigned int>` `.powerGroupBlacklist`
+- `bool` `.hasPowerList`
+- `ExplosionDefinition*` `.deathEffectChange`
+- `std::vector<float>` `.powerScaling`
+- `float` `.powerScalingNoSys`
+- `float` `.powerScalingHackedSys`
+- `std::vector<int>` `.systemPowerScaling`
+- `std::vector<std::pair<CrewExtraCondition, bool>>` `.extraConditions`
+- `std::vector<std::pair<CrewExtraCondition, bool>>` `.extraOrConditions`
+- `bool` `.extraConditionsReq`
+- `bool` `.systemRoomReq`
+- `bool` `.isRoomBased`
+- `bool` `.functionalTarget`
+- `std::pair<float, float>` `.healthReq`
+- `std::pair<float, float>` `.healthFractionReq`
+- `std::pair<float, float>` `.oxygenReq`
+- `std::pair<int, int>` `.fireCount`
+- `float` `.dangerRating`
+- `int` `.realBoostId`
+- `int` `.stackId`
+- `int` `.maxStacks`
+- `static` `std::vector<StatBoostDefinition*>` `.statBoostDefs`
+- `static` `std::unordered_map<std::string, StatBoostDefinition*> ` `.savedStatBoostDefs`
+
+## StatBoostManager
+
+### Methods
+- `StatBoostManager .GetInstance()`
+    - Returns the main instance of `StatBoostManager`. Always use this to access any members and methods belonging to this class.
+- `void :CreateTimedAugmentBoost(StatBoost, CrewMember)`
+    - Apply a stat boost to a crew member.
+###### Example
+```lua
+-- Function to apply a 10 second health boost to every crew member on a ship
+local def = Hyperspace.StatBoostDefinition()
+def.stat = Hyperspace.CrewStat.MAX_HEALTH
+def.amount = 100
+def.boostType = Hyperspace.StatBoostDefinition.BoostType.FLAT
+def.boostSource = Hyperspace.StatBoostDefinition.BoostSource.AUGMENT
+def.shipTarget = Hyperspace.StatBoostDefinition.ShipTarget.ALL
+def.crewTarget = Hyperspace.StatBoostDefinition.CrewTarget.ALL
+def.duration = 10
+function player_crew_health_boost()
+	local crewList = Hyperspace.ships.player.vCrewList
+	for i = 0, crewList:size() - 1 do
+		local crew = crewList[i]
+		Hyperspace.StatBoostManager.GetInstance():CreateTimedAugmentBoost(Hyperspace.StatBoost(def), crew)
+	end
+end
+```
+
+## CrewMember_Extend
+Accessed via `CrewMember`'s `.extend` field
+
+### Methods
+- `float, bool :CalculateStat(CrewStat)`
+    - Returns the current `float` and `bool` value for the given `CrewStat`.
+###### Example
+```lua
+local crew = Hyperspace.ships.player.vCrewList[0]
+local maxHealth, _ = crew.extend:CalculateStat(Hyperspace.CrewStat.MAX_HEALTH)
+-- This will return maxHealth, false. As this CrewStat is numerical, the value false is discarded.
+local _, canMove = crew.extend:CalculateStat(Hyperspace.CrewStat.CAN_MOVE)
+-- This will return 0, canMove. Since this is a boolean stat, the value 0 is discarded.
+```
