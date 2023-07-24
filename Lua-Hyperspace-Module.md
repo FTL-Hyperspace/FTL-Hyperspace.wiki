@@ -211,7 +211,7 @@ Hyperspace.ships.player:DamageBeam(Hyperspace.ships.player:GetRandomRoomCenter()
 - `std::pair<float, float>` `.jump_timer`
    - **read-only** (not sure if it's safe to make this editable)
 - `int` `.fuel_count`
-   - **read-only** use the modify method if you really want to change this
+   - Unlike other resources, fuel is mutable and should be modified directly instead of with a modify method
 - ~~`bool` `.hostile_ship`~~
 - `bool` `.bDestroyed`
    - **Since 1.4.0**
