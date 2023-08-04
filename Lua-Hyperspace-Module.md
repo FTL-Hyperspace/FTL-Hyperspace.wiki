@@ -250,14 +250,13 @@ Hyperspace.ships.player:DamageBeam(Hyperspace.ships.player:GetRandomRoomCenter()
 - `bool[]` `.tempVision`
    - **read-only**
    - Note: Vectors start at index 0, unlike normal arrays in Lua
-- `bool` `.iCustomizeMode`
-   - **read-only**
-   - 2 while in the hangar, 0 while in a run
 - ~~[`Drone*[]`](#drone) `.droneTrash`~~
 - ~~`SpaceDrone*[]` `.spaceDrones`~~
 - ~~`SpaceDrone*[]` `.newDroneArrivals`~~
 - ~~`int` `.bpCount`~~
-- ~~`int` `.iCustomizeMode`~~
+- `int` `.iCustomizeMode`
+   - **read-only**
+   - 2 while in the hangar, 0 while in a run
 - `bool` `.bShowRoom`
 - `Projectile*[]` `.superBarrage`
    - Note: Vectors start at index 0, unlike normal arrays in Lua
