@@ -459,6 +459,19 @@ No additional items over base `ShipSystem`
 **Extends [`ShipSystem`](#shipsystem)**
 No additional items over base `ShipSystem`
 
+## CloneSystem
+**Extends [`ShipSystem`](#shipsystem)**
+
+### Fields
+- `float` `.fTimeToClone`
+- [`CrewMember*`](#crewmember) `.clone`
+- `float` `.fTimeGoal`
+- `float` `.fDeathTime`
+- `GL_Texture*` `.bottom`
+- `GL_Texture*` `.top`
+- `GL_Texture*` `.gas`
+- `int` `.slot`
+
 ## DroneSystem
 **Extends [`ShipSystem`](#shipsystem)**
 
