@@ -687,6 +687,7 @@ No additional items over base `ShipSystem`
 - `int` `.TELEPORT_MOVE_OTHER_SHIP`
 - `int` `.SILENCED`
 - `int` `.LOW_HEALTH_THRESHOLD`
+- `int` `.NO_WARNING`
 - `int` `.CREW_SLOTS`
 - `int` `.ACTIVATE_WHEN_READY`
 - `int` `.STAT_BOOST`
