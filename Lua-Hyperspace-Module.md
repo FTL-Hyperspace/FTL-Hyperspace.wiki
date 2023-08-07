@@ -32,6 +32,29 @@ All calls are under `Hyperspace`
    - **Read-only**
    - The seed for the run.
 
+## PrintHelper
+The members held by this class determine how the `print` function displays messages.
+
+### Methods
+- `PrintHelper .GetInstance()`
+   - Returns the main instance of `PrintHelper`. Always use this to access any members belonging to this class.
+
+### Fields
+- `int` `.x`
+   - The x coordinate of messages. Default is 100.
+- `int` `.y`
+   - The y coordinate of messages. Default is 100.
+- `int` `.font`
+   - The size of the font used. Default is 10.
+- `int` `.lineLength`
+   - Width (in pixels) before automatic newline. Default is 400.
+- `int` `.messageLimit`
+   - How many messages may be displayed at once. Default is 10.
+- `int` `.duration`
+   - How long (in seconds) each message lasts. Default is 5.
+- `bool` `.useSpeed`
+   - Whether the speed at which messages are cleared scales with game speed. Default is `false`.
+
 ## ShipManager
 Extends [Targetable](#targetable) & Collidable
 
